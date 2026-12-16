@@ -92,7 +92,8 @@
                                   "equipements":  "Équipements",
                                   "demandes":  "Demandes d\u0027intervention",
                                   "ordres":  "Ordres de travaux",
-                                  "admin":  "Administration"
+                                  "admin":  "Administration",
+                                  "preventif":  "Maintenance préventive"
                               }
                   },
     "equipements":  {
@@ -209,7 +210,12 @@
                                  "preventif":  "Préventif",
                                  "reglementaire":  "Réglementaire / Levée de réserve",
                                  "travauxNeufs":  "Travaux neufs"
-                             }
+                             },
+                   "dta":  {
+                               "warningTitle":  "Verrouillage sécurité : Présence d\u0027Amiante (DTA)",
+                               "warningBody":  "Cet équipement fait l\u0027objet d\u0027un repérage amiante. La consultation préalable du Dossier Technique Amiante (DTA) est obligatoire avant toute intervention.",
+                               "checkbox":  "Je certifie avoir consulté le Dossier Technique Amiante (DTA)"
+                           }
                },
     "admin":  {
                   "title":  "Administration \u0026 Paramétrage",
@@ -256,5 +262,39 @@
                                                    "libelle":  "Libellé affiché"
                                                }
                                }
-              }
+              },
+    "preventif":  {
+                      "title":  "Maintenance préventive \u0026 Planning",
+                      "subtitle":  "Gammes périodiques calendaires ou sur compteur et génération automatique d\u0027OT.",
+                      "generateButton":  "Générer les OT dus",
+                      "newButton":  "Nouveau plan préventif",
+                      "empty":  "Aucun plan de maintenance préventive configuré",
+                      "threshold":  "Seuil",
+                      "generatedSuccess":  "{{count}} ordre(s) de travaux préventif(s) généré(s) avec succès.",
+                      "generatedNone":  "Aucune gamme préventive n\u0027est arrivée à échéance aujourd\u0027hui.",
+                      "tabs":  {
+                                   "gammes":  "Gammes préventives",
+                                   "planning":  "Planning des échéances"
+                               },
+                      "types":  {
+                                    "calendaire":  "Calendaire",
+                                    "compteur":  "Compteur"
+                                },
+                      "columns":  {
+                                      "titre":  "Gamme / Opération préventive",
+                                      "equipement":  "Équipement",
+                                      "periodicite":  "Périodicité",
+                                      "echeance":  "Prochaine échéance",
+                                      "statut":  "Statut"
+                                  },
+                      "form":  {
+                                   "title":  "Nouveau plan préventif",
+                                   "editTitle":  "Modifier le plan préventif",
+                                   "type":  "Type de déclenchement",
+                                   "intervalDays":  "Fréquence (en jours)",
+                                   "intervalCounter":  "Pas du compteur",
+                                   "nextThreshold":  "Prochain seuil compteur à atteindre",
+                                   "activeLabel":  "Plan actif (génération automatique activée)"
+                               }
+                  }
 }

@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSessionStore } from "@core/session/useSessionStore";
-import { LayoutDashboard, List, Wrench, ShieldAlert, Menu, Bell } from "lucide-react";
+import { LayoutDashboard, List, Wrench, CalendarClock, ShieldAlert, Menu, Bell } from "lucide-react";
 import { LocaleToggle } from "@shared/components/LocaleToggle";
 import { ThemeToggle } from "@shared/components/ThemeToggle";
 import { EquipementsView } from "@modules/gmao/EquipementsView";
 import { DemandesInterventionView } from "@modules/gmao/DemandesInterventionView";
 import { OrdresTravauxView } from "@modules/gmao/OrdresTravauxView";
+import { PreventifView } from "@modules/gmao/PreventifView";
 import { AdminView } from "@modules/admin/AdminView";
 
-type ViewId = "equipements" | "demandes" | "ordres" | "admin";
+type ViewId = "equipements" | "demandes" | "ordres" | "preventif" | "admin";
 
 export function WorkspaceShell() {
   const { t } = useTranslation();
@@ -26,6 +27,7 @@ export function WorkspaceShell() {
     { id: "equipements", label: t("workspace.nav.equipements"), icon: LayoutDashboard },
     { id: "demandes", label: t("workspace.nav.demandes"), icon: List },
     { id: "ordres", label: t("workspace.nav.ordres"), icon: Wrench },
+    { id: "preventif", label: t("workspace.nav.preventif", "Maintenance préventive"), icon: CalendarClock },
   ];
   if (isAdmin) navItems.push({ id: "admin", label: t("workspace.nav.admin"), icon: ShieldAlert });
 
@@ -91,6 +93,7 @@ export function WorkspaceShell() {
           {view === "equipements" && <EquipementsView />}
           {view === "demandes" && <DemandesInterventionView />}
           {view === "ordres" && <OrdresTravauxView />}
+          {view === "preventif" && <PreventifView />}
           {view === "admin" && <AdminView />}
         </main>
       </div>

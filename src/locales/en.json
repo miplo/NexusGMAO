@@ -92,7 +92,8 @@
                                   "equipements":  "Assets \u0026 Equipment",
                                   "demandes":  "Service Requests",
                                   "ordres":  "Work Orders",
-                                  "admin":  "Administration"
+                                  "admin":  "Administration",
+                                  "preventif":  "Preventive Maintenance"
                               }
                   },
     "equipements":  {
@@ -209,7 +210,12 @@
                                  "preventif":  "Preventive",
                                  "reglementaire":  "Regulatory / Reserve Clearance",
                                  "travauxNeufs":  "New Works"
-                             }
+                             },
+                   "dta":  {
+                               "warningTitle":  "Safety Lock: Asbestos Presence (DTA)",
+                               "warningBody":  "This equipment contains asbestos. Reviewing the Asbestos Technical File (DTA) is mandatory prior to any maintenance work.",
+                               "checkbox":  "I certify that I have reviewed the Asbestos Technical File (DTA)"
+                           }
                },
     "admin":  {
                   "title":  "Administration \u0026 Settings",
@@ -256,5 +262,39 @@
                                                    "libelle":  "Display Label"
                                                }
                                }
-              }
+              },
+    "preventif":  {
+                      "title":  "Preventive Maintenance \u0026 Schedule",
+                      "subtitle":  "Calendar or meter-based preventive plans and automatic work order generation.",
+                      "generateButton":  "Generate Due Work Orders",
+                      "newButton":  "New Preventive Plan",
+                      "empty":  "No preventive maintenance plan configured",
+                      "threshold":  "Threshold",
+                      "generatedSuccess":  "{{count}} preventive work order(s) generated successfully.",
+                      "generatedNone":  "No preventive plan is due today.",
+                      "tabs":  {
+                                   "gammes":  "Preventive Plans",
+                                   "planning":  "Schedule Timeline"
+                               },
+                      "types":  {
+                                    "calendaire":  "Calendar",
+                                    "compteur":  "Meter"
+                                },
+                      "columns":  {
+                                      "titre":  "Preventive Operation",
+                                      "equipement":  "Equipment",
+                                      "periodicite":  "Frequency",
+                                      "echeance":  "Next Due Date",
+                                      "statut":  "Status"
+                                  },
+                      "form":  {
+                                   "title":  "New Preventive Plan",
+                                   "editTitle":  "Edit Preventive Plan",
+                                   "type":  "Trigger Type",
+                                   "intervalDays":  "Frequency (days)",
+                                   "intervalCounter":  "Meter Step",
+                                   "nextThreshold":  "Next Meter Threshold",
+                                   "activeLabel":  "Active plan (automatic generation enabled)"
+                               }
+                  }
 }

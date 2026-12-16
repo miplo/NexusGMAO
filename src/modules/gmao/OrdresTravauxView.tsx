@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Plus, X, Wrench } from "lucide-react";
+import { Plus, X, Wrench, AlertTriangle } from "lucide-react";
 import { Button } from "@shared/components/Button";
 import { Input } from "@shared/components/Input";
 import { DataTable, type DataTableColumn, type DataTableFilterConfig } from "@shared/components/DataTable";
@@ -26,6 +26,7 @@ interface OTRow {
   date_planifiee?: string | null;
   duree_estimee_h?: number | null;
   taux_horaire?: number | null;
+  dta_valide?: boolean;
   statut: string;
   heures_passees: number;
 }
@@ -36,7 +37,7 @@ export function OrdresTravauxView() {
 
   const [ordres, setOrdres] = useState<OTRow[]>([]);
   const [demandes, setDemandes] = useState<{ id: string; numero: string; anomalie: string }[]>([]);
-  const [equipements, setEquipements] = useState<{ id: string; nom: string }[]>([]);
+  const [equipements, setEquipements] = useState<{ id: string; nom: string; presence_amiante?: boolean }[]>([]);
   const [loading, setLoading] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [editingItem, setEditingItem] = useState<OTRow | null>(null);
@@ -51,6 +52,7 @@ export function OrdresTravauxView() {
     date_planifiee: "",
     duree_estimee_h: "",
     taux_horaire: "",
+    dta_valide: false,
     statut: "Planifie",
   });
 
@@ -85,6 +87,12 @@ export function OrdresTravauxView() {
     return () => window.removeEventListener("keydown", onKey);
   }, [showForm, loading]);
 
+  const selectedEquipement = useMemo(
+    () => equipements.find((e) => e.id === formData.equipement_id),
+    [equipements, formData.equipement_id]
+  );
+  const requiresDta = Boolean(selectedEquipement?.presence_amiante);
+
   const openCreateModal = () => {
     setEditingItem(null);
     setFormData({
@@ -96,6 +104,7 @@ export function OrdresTravauxView() {
       date_planifiee: "",
       duree_estimee_h: "",
       taux_horaire: "",
+      dta_valide: false,
       statut: "Planifie",
     });
     setShowForm(true);
@@ -112,6 +121,7 @@ export function OrdresTravauxView() {
       date_planifiee: ot.date_planifiee || "",
       duree_estimee_h: ot.duree_estimee_h !== null && ot.duree_estimee_h !== undefined ? String(ot.duree_estimee_h) : "",
       taux_horaire: ot.taux_horaire !== null && ot.taux_horaire !== undefined ? String(ot.taux_horaire) : "",
+      dta_valide: Boolean(ot.dta_valide),
       statut: ot.statut || "Planifie",
     });
     setShowForm(true);
@@ -120,7 +130,8 @@ export function OrdresTravauxView() {
   const isFormValid =
     formData.equipement_id.trim() !== "" &&
     formData.type_ot.trim() !== "" &&
-    formData.priorite.trim() !== "";
+    formData.priorite.trim() !== "" &&
+    (!requiresDta || formData.dta_valide);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -143,6 +154,8 @@ export function OrdresTravauxView() {
         duree_estimee_h: formData.duree_estimee_h ? parseFloat(formData.duree_estimee_h) : undefined,
         tauxHoraire: formData.taux_horaire ? parseFloat(formData.taux_horaire) : undefined,
         taux_horaire: formData.taux_horaire ? parseFloat(formData.taux_horaire) : undefined,
+        dtaValide: formData.dta_valide,
+        dta_valide: formData.dta_valide,
         statut: formData.statut,
       };
       if (editingItem) {
@@ -362,13 +375,13 @@ export function OrdresTravauxView() {
                   <select
                     required
                     value={formData.equipement_id}
-                    onChange={(e) => setFormData({ ...formData, equipement_id: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, equipement_id: e.target.value, dta_valide: false })}
                     className={selectClass}
                   >
                     <option value="">{t("ordres.form.selectEquipement", "Sélectionner un équipement...")}</option>
                     {equipements.map((eq) => (
                       <option key={eq.id} value={eq.id}>
-                        {eq.nom}
+                        {eq.nom} {eq.presence_amiante ? "⚠️ [DTA Amiante]" : ""}
                       </option>
                     ))}
                   </select>
@@ -381,6 +394,33 @@ export function OrdresTravauxView() {
                   />
                 )}
               </div>
+
+              {requiresDta && (
+                <div className="md:col-span-2 rounded-xl border border-amber-500/50 bg-amber-500/10 p-4 space-y-2.5">
+                  <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-semibold text-sm">
+                    <AlertTriangle className="h-5 w-5 flex-shrink-0" />
+                    <span>{t("ordres.dta.warningTitle", "Verrouillage sécurité : Présence d'Amiante (DTA)")}</span>
+                  </div>
+                  <p className="text-xs text-text-secondary">
+                    {t(
+                      "ordres.dta.warningBody",
+                      "Cet équipement fait l'objet d'un repérage amiante. La consultation préalable du Dossier Technique Amiante (DTA) est obligatoire avant toute intervention."
+                    )}
+                  </p>
+                  <label className="inline-flex items-center gap-2.5 text-xs font-semibold text-text-primary cursor-pointer pt-1">
+                    <input
+                      type="checkbox"
+                      checked={formData.dta_valide}
+                      onChange={(e) => setFormData({ ...formData, dta_valide: e.target.checked })}
+                      className="h-4 w-4 rounded border-amber-500 text-amber-600 focus:ring-amber-500"
+                    />
+                    <span>
+                      {t("ordres.dta.checkbox", "Je certifie avoir consulté le Dossier Technique Amiante (DTA)")}
+                      <span className="text-red-500 ml-1 font-bold">*</span>
+                    </span>
+                  </label>
+                </div>
+              )}
 
               <div className="space-y-1.5">
                 <label className="block text-xs font-medium text-text-secondary">

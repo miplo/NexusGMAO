@@ -1,27 +1,29 @@
-﻿import type { InputHTMLAttributes } from "react";
-import { cn } from "./utils";
+import type { InputHTMLAttributes } from "react";
 
-export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
+  error?: string;
 }
 
-export function Input({ className, type, label, id, ...props }: InputProps) {
-  const input = (
-    <input
-      id={id}
-      type={type}
-      className={cn(
-        "flex h-10 w-full rounded-md border border-border-default bg-bg-elevated px-3 py-2 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-dark-elevated dark:text-text-primary dark:border-dark-border",
-        className,
-      )}
-      {...props}
-    />
-  );
-  if (!label) return input;
+export function Input({ label, error, className = "", id, required, ...props }: InputProps) {
+  const inputId = id || label?.toLowerCase().replace(/\s+/g, "-");
   return (
-    <label className="block space-y-1">
-      <span className="text-xs font-medium text-text-secondary">{label}</span>
-      {input}
-    </label>
+    <div className="space-y-1.5">
+      {label && (
+        <label htmlFor={inputId} className="block text-xs font-medium text-text-secondary">
+          {label}
+          {required && <span className="text-red-500 ml-1 font-bold">*</span>}
+        </label>
+      )}
+      <input
+        id={inputId}
+        required={required}
+        className={`w-full rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-500 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition-colors ${
+          error ? "border-danger focus:border-danger focus:ring-danger/30" : ""
+        } ${className}`}
+        {...props}
+      />
+      {error && <p className="text-xs text-danger">{error}</p>}
+    </div>
   );
 }

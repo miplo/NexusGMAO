@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { ShieldCheck, Mail, Lock, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSessionStore } from "@core/session/useSessionStore";
@@ -13,6 +13,7 @@ export function FirstAdminWizard() {
   const error = useSessionStore((s) => s.error);
   const clearError = useSessionStore((s) => s.clearError);
   const loading = useSessionStore((s) => s.loading);
+  const setForceInitialSetup = useSessionStore((s) => s.setForceInitialSetup);
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,11 +24,17 @@ export function FirstAdminWizard() {
     clearError();
     await setupFirstAdmin({
       email,
-      display_name: displayName,
+      displayName: displayName,
       password,
-      confirm_password: confirm,
+      confirmPassword: confirm,
       locale: "fr",
     });
+  };
+
+  const handleBackToLauncher = () => {
+    setForceInitialSetup(false);
+    // Navigate to launcher screen (this would be handled by routing)
+    window.location.hash = "#/";
   };
 
   return (
@@ -100,7 +107,11 @@ export function FirstAdminWizard() {
           )}
 
           <div className="flex items-center justify-between gap-4 text-xs text-text-muted">
-            <button className="text-brand-600 hover:underline dark:text-brand-500" type="button">
+            <button 
+              className="text-brand-600 hover:underline dark:text-brand-500" 
+              type="button"
+              onClick={handleBackToLauncher}
+            >
               {t("auth.backToLauncher")}
             </button>
             <div className="flex items-center gap-4">

@@ -1,10 +1,24 @@
-﻿import { create } from "zustand";
+import { create } from "zustand";
 import { ipcClient, type LoginRequest, type SessionStatus, type SetupFirstAdminRequest } from "@core/ipc/client";
+
+function formatIpcError(err: unknown): string {
+  if (typeof err === "string") return err;
+  if (err && typeof err === "object" && "message" in err) {
+    return String((err as { message: unknown }).message);
+  }
+  try {
+    return JSON.stringify(err);
+  } catch {
+    return String(err);
+  }
+}
 
 interface SessionStore {
   status: SessionStatus | null;
   loading: boolean;
   error: string | null;
+  forceInitialSetup: boolean;
+  setForceInitialSetup: (value: boolean) => void;
   refresh: () => Promise<void>;
   connectLocal: (customPath?: string) => Promise<void>;
   connectPostgres: (host?: string, port?: number, database?: string, username?: string, password?: string, sslMode?: string) => Promise<void>;
@@ -20,7 +34,9 @@ export const useSessionStore = create<SessionStore>((set) => ({
   status: null,
   loading: true,
   error: null,
+  forceInitialSetup: false,
 
+  setForceInitialSetup: (value) => set({ forceInitialSetup: value, error: null }),
   clearError: () => set({ error: null }),
 
   refresh: async () => {
@@ -29,7 +45,7 @@ export const useSessionStore = create<SessionStore>((set) => ({
       const status = await ipcClient.getSessionStatus();
       set({ status, loading: false });
     } catch (err) {
-      set({ error: err instanceof Error ? err.message : String(err), loading: false });
+      set({ error: formatIpcError(err), loading: false });
     }
   },
 
@@ -39,7 +55,7 @@ export const useSessionStore = create<SessionStore>((set) => ({
       const status = await ipcClient.connectLocalMode(customPath);
       set({ status, loading: false });
     } catch (err) {
-      set({ error: err instanceof Error ? err.message : String(err), loading: false });
+      set({ error: formatIpcError(err), loading: false });
     }
   },
 
@@ -49,7 +65,7 @@ export const useSessionStore = create<SessionStore>((set) => ({
       const status = await ipcClient.connectPostgresMode({ host, port, database, username, password, sslMode });
       set({ status, loading: false });
     } catch (err) {
-      set({ error: err instanceof Error ? err.message : String(err), loading: false });
+      set({ error: formatIpcError(err), loading: false });
     }
   },
 
@@ -59,17 +75,17 @@ export const useSessionStore = create<SessionStore>((set) => ({
       const status = await ipcClient.connectMicrosoftListsMode({ tenantId, clientId, listName });
       set({ status, loading: false });
     } catch (err) {
-      set({ error: err instanceof Error ? err.message : String(err), loading: false });
+      set({ error: formatIpcError(err), loading: false });
     }
   },
 
   disconnect: async () => {
-    set({ loading: true, error: null });
+    set({ loading: true, error: null, forceInitialSetup: false });
     try {
       const status = await ipcClient.disconnectWorkspace();
-      set({ status, loading: false });
+      set({ status, loading: false, forceInitialSetup: false });
     } catch (err) {
-      set({ error: err instanceof Error ? err.message : String(err), loading: false });
+      set({ status: null, error: formatIpcError(err), loading: false, forceInitialSetup: false });
     }
   },
 
@@ -77,9 +93,9 @@ export const useSessionStore = create<SessionStore>((set) => ({
     set({ loading: true, error: null });
     try {
       const status = await ipcClient.setupFirstAdmin(req);
-      set({ status, loading: false });
+      set({ status, loading: false, forceInitialSetup: false });
     } catch (err) {
-      set({ error: err instanceof Error ? err.message : String(err), loading: false });
+      set({ error: formatIpcError(err), loading: false });
     }
   },
 
@@ -87,19 +103,19 @@ export const useSessionStore = create<SessionStore>((set) => ({
     set({ loading: true, error: null });
     try {
       const status = await ipcClient.login(req);
-      set({ status, loading: false });
+      set({ status, loading: false, forceInitialSetup: false });
     } catch (err) {
-      set({ error: err instanceof Error ? err.message : String(err), loading: false });
+      set({ error: formatIpcError(err), loading: false });
     }
   },
 
   logout: async () => {
-    set({ loading: true, error: null });
+    set({ loading: true, error: null, forceInitialSetup: false });
     try {
       const status = await ipcClient.logout();
-      set({ status, loading: false });
+      set({ status, loading: false, forceInitialSetup: false });
     } catch (err) {
-      set({ error: err instanceof Error ? err.message : String(err), loading: false });
+      set({ error: formatIpcError(err), loading: false });
     }
   },
 }));

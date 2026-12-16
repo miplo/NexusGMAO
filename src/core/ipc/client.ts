@@ -1,4 +1,4 @@
-﻿import { invoke } from "@tauri-apps/api/core";
+import { invoke } from "@tauri-apps/api/core";
 
 export interface SessionStatus {
   connected: boolean;
@@ -17,9 +17,9 @@ export interface LoginRequest {
 
 export interface SetupFirstAdminRequest {
   email: string;
-  display_name: string;
+  displayName: string;
   password: string;
-  confirm_password: string;
+  confirmPassword: string;
   locale?: string;
 }
 

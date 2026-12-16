@@ -1,5 +1,5 @@
-﻿import { useState } from "react";
-import { LogIn, Mail, Lock } from "lucide-react";
+import { useState } from "react";
+import { LogIn, Mail, Lock, UserPlus, ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSessionStore } from "@core/session/useSessionStore";
 import { LocaleToggle } from "@shared/components/LocaleToggle";
@@ -9,12 +9,12 @@ import { Input } from "@shared/components/Input";
 
 export function LoginScreen() {
   const { t } = useTranslation();
-  const { login, error, clearError, loading } = useSessionStore((s) => ({
-    login: s.login,
-    error: s.error,
-    clearError: s.clearError,
-    loading: s.loading,
-  }));
+  const login = useSessionStore((s) => s.login);
+  const disconnect = useSessionStore((s) => s.disconnect);
+  const setForceInitialSetup = useSessionStore((s) => s.setForceInitialSetup);
+  const error = useSessionStore((s) => s.error);
+  const clearError = useSessionStore((s) => s.clearError);
+  const loading = useSessionStore((s) => s.loading);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -66,6 +66,18 @@ export function LoginScreen() {
             </Button>
           </form>
 
+          <div>
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full flex items-center justify-center gap-2"
+              onClick={() => setForceInitialSetup(true)}
+            >
+              <UserPlus className="h-4 w-4" />
+              {t("auth.login.createFirstAdmin", "Initialiser le premier compte administrateur")}
+            </Button>
+          </div>
+
           {error && (
             <div className="rounded-lg bg-danger/10 border border-danger/50 p-4 text-danger text-sm">
               {error}
@@ -75,11 +87,18 @@ export function LoginScreen() {
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-4 text-xs text-text-muted">
-            <button onClick={() => {}} className="text-brand-600 hover:underline dark:text-brand-500">
-              {t("auth.backToLauncher")}
-            </button>
-            <div className="flex items-center gap-4">
+          <div className="border-t border-slate-700/60 pt-4 space-y-3">
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => void disconnect()}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-500 hover:underline"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                {t("auth.backToLauncher")}
+              </button>
+            </div>
+            <div className="flex items-center justify-center gap-4">
               <LocaleToggle />
               <ThemeToggle />
             </div>

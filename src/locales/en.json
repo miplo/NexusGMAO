@@ -1,42 +1,260 @@
 {
-  "app": {
-    "name": "NexusGMAO",
-    "tagline": "Computerized Maintenance Management — Nexus Architecture",
-    "milestoneBadge": "v0.1.0 — Open Source (AGPL-3.0)"
-  },
-  "common": {
-    "cancel": "Cancel",
-    "save": "Save",
-    "create": "Create",
-    "delete": "Delete",
-    "edit": "Edit",
-    "close": "Close",
-    "yes": "Yes",
-    "no": "No",
-    "name": "Name",
-    "description": "Description",
-    "color": "Color",
-    "actions": "Actions",
-    "empty": "No items yet.",
-    "required": "Required",
-    "optional": "Optional",
-    "loading": "Loading..."
-  },
-  "theme": {
-    "label": "Theme",
-    "light": "Light",
-    "dark": "Dark",
-    "system": "System"
-  },
-  "locale": {
-    "label": "Language",
-    "fr": "Francais",
-    "en": "English"
-  },
-  "roles": {
-    "admin": "Administrator",
-    "responsableMaintenance": "Maintenance Manager",
-    "technicien": "Technician",
-    "demandeur": "Requester"
-  }
+    "app":  {
+                "name":  "NexusGMAO",
+                "tagline":  "Computerized Maintenance Management — Nexus Architecture",
+                "milestoneBadge":  "v0.1.0 — Open Source (AGPL-3.0)"
+            },
+    "common":  {
+                   "name":  "Name",
+                   "description":  "Description",
+                   "color":  "Color",
+                   "required":  "Required",
+                   "optional":  "Optional",
+                   "close":  "Close",
+                   "cancel":  "Cancel",
+                   "save":  "Save",
+                   "create":  "Create",
+                   "confirm":  "Confirm",
+                   "search":  "Search...",
+                   "filter":  "Filter",
+                   "loading":  "Loading...",
+                   "empty":  "No data available",
+                   "yes":  "Yes",
+                   "no":  "No",
+                   "pagination":  "{{start}} to {{end}} of {{total}} items",
+                   "confirmDeleteTitle":  "Confirm Deletion",
+                   "deleteConfirmMessage":  "Are you sure you want to delete \"{{item}}\"? This action cannot be undone.",
+                   "delete":  "Delete",
+                   "edit":  "Edit",
+                   "actions":  "Actions",
+                   "searchPlaceholder":  "Search in table...",
+                   "all":  "All",
+                   "resetFilters":  "Reset",
+                   "noResults":  "No results matching current filters.",
+                   "rowsPerPage":  "Rows per page:",
+                   "previous":  "Previous",
+                   "next":  "Next",
+                   "requiredHint":  "Fields marked with * are required.",
+                   "none":  "None",
+                   "active":  "Active",
+                   "inactive":  "Inactive"
+               },
+    "theme":  {
+                  "label":  "Theme",
+                  "light":  "Light",
+                  "dark":  "Dark",
+                  "system":  "System"
+              },
+    "locale":  {
+                   "label":  "Language",
+                   "fr":  "Francais",
+                   "en":  "English"
+               },
+    "roles":  {
+                  "admin":  "Administrator",
+                  "responsableMaintenance":  "Maintenance Manager",
+                  "technicien":  "Technician",
+                  "demandeur":  "Requester"
+              },
+    "auth":  {
+                 "login":  {
+                               "title":  "Login",
+                               "subtitle":  "Please sign in to your account",
+                               "email":  "Email address",
+                               "emailPlaceholder":  "your@email.com",
+                               "password":  "Password",
+                               "passwordPlaceholder":  "Your password",
+                               "submit":  "Sign in",
+                               "submitting":  "Signing in...",
+                               "setupFirstAdmin":  "Setup First Administrator",
+                               "createInitialAdmin":  "Create Initial Administrator Account"
+                           },
+                 "wizard":  {
+                                "title":  "First Administrator Setup",
+                                "subtitle":  "Create your main administrator account",
+                                "displayName":  "Full name",
+                                "displayNamePlaceholder":  "Your full name",
+                                "email":  "Email address",
+                                "emailPlaceholder":  "your@email.com",
+                                "password":  "Password",
+                                "passwordPlaceholder":  "Your password",
+                                "confirmPassword":  "Confirm password",
+                                "confirmPasswordPlaceholder":  "Confirm your password",
+                                "submit":  "Create account",
+                                "submitting":  "Creating account..."
+                            },
+                 "backToLauncher":  "Back to launcher"
+             },
+    "workspace":  {
+                      "welcome":  "Welcome, {{name}}",
+                      "logout":  "Log out",
+                      "nav":  {
+                                  "equipements":  "Assets \u0026 Equipment",
+                                  "demandes":  "Service Requests",
+                                  "ordres":  "Work Orders",
+                                  "admin":  "Administration"
+                              }
+                  },
+    "equipements":  {
+                        "title":  "Equipment Registry",
+                        "subtitle":  "Technical inventory, criticality, asbestos tracking (DTA) and QR codes",
+                        "newButton":  "New Equipment",
+                        "importButton":  "Import (NexusPatrimoine)",
+                        "searchPlaceholder":  "Search by name, location or QR code...",
+                        "empty":  "No equipment registered yet.",
+                        "columns":  {
+                                        "nom":  "Equipment",
+                                        "localisation":  "Location",
+                                        "corpsEtat":  "Trade",
+                                        "criticite":  "Criticality",
+                                        "amiante":  "Asbestos (DTA)",
+                                        "qr":  "QR Code",
+                                        "actions":  "Actions"
+                                    },
+                        "criticite":  {
+                                          "Vitale":  "Vital",
+                                          "Importante":  "Important",
+                                          "Secondaire":  "Secondary"
+                                      },
+                        "amiante":  {
+                                        "present":  "Asbestos present",
+                                        "absent":  "Clear"
+                                    },
+                        "form":  {
+                                     "createTitle":  "Add Equipment",
+                                     "nom":  "Equipment Name",
+                                     "localisation":  "Building / Location",
+                                     "corpsEtat":  "Trade",
+                                     "criticite":  "Criticality",
+                                     "presenceAmiante":  "Confirmed asbestos presence (DTA)",
+                                     "compteurType":  "Meter type (e.g. Hours, Cycles, km)",
+                                     "compteurValeur":  "Initial meter reading",
+                                     "title":  "New Equipment",
+                                     "editTitle":  "Edit Equipment",
+                                     "assetUuid":  "Unique Identifier (UUID)",
+                                     "codeQr":  "QR Code"
+                                 }
+                    },
+    "demandes":  {
+                     "title":  "Service Requests (SR)",
+                     "subtitle":  "Issue reporting and technical qualification prior to work order creation",
+                     "newButton":  "New Request",
+                     "columns":  {
+                                     "numero":  "SR #",
+                                     "equipement":  "Equipment",
+                                     "localisation":  "Location",
+                                     "anomalie":  "Reported Issue",
+                                     "urgence":  "Urgency",
+                                     "statut":  "Status",
+                                     "actions":  "Actions",
+                                     "workflow":  "Qualification"
+                                 },
+                     "actions":  {
+                                     "qualify":  "Qualify",
+                                     "reject":  "Reject"
+                                 },
+                     "form":  {
+                                  "qualifyTitle":  "Qualify and Convert to Work Order",
+                                  "title":  "New Service Request",
+                                  "editTitle":  "Edit Service Request",
+                                  "equipement":  "Target Equipment",
+                                  "selectEquipement":  "Select equipment...",
+                                  "equipementPlaceholder":  "Equipment identifier",
+                                  "localisation":  "Building / Location",
+                                  "localisationPlaceholder":  "Building, floor or room",
+                                  "anomalie":  "Issue Description",
+                                  "anomaliePlaceholder":  "Describe the observed malfunction",
+                                  "urgence":  "Urgency Level",
+                                  "rejectTitle":  "Reject Service Request",
+                                  "rejectMotif":  "Rejection Reason",
+                                  "rejectMotifPlaceholder":  "Specify the reason for rejection"
+                              },
+                     "empty":  "No service request recorded"
+                 },
+    "ordres":  {
+                   "title":  "Work Orders (WO)",
+                   "subtitle":  "Scheduling, technician assignment, asbestos safety check and closure",
+                   "newButton":  "New Work Order",
+                   "columns":  {
+                                   "numero":  "WO #",
+                                   "equipement":  "Equipment",
+                                   "type":  "Type",
+                                   "priorite":  "Priority",
+                                   "technicien":  "Assignee",
+                                   "datePlanifiee":  "Scheduled Date",
+                                   "statut":  "Status",
+                                   "actions":  "Actions"
+                               },
+                   "form":  {
+                                "closeTitle":  "Close Work Order",
+                                "title":  "New Work Order",
+                                "editTitle":  "Edit Work Order",
+                                "di":  "Linked Service Request",
+                                "noDi":  "None (direct creation)",
+                                "diPlaceholder":  "Service request ID (optional)",
+                                "equipement":  "Target Equipment",
+                                "selectEquipement":  "Select equipment...",
+                                "equipementPlaceholder":  "Equipment identifier",
+                                "typeOt":  "Work Order Type",
+                                "priorite":  "Priority",
+                                "prestataireExterne":  "External Contractor",
+                                "prestatairePlaceholder":  "Subcontractor company (optional)",
+                                "datePlanifiee":  "Scheduled Date",
+                                "dureeEstimee":  "Estimated Duration (hours)",
+                                "tauxHoraire":  "Hourly Rate (€/h)"
+                            },
+                   "empty":  "No work order scheduled",
+                   "types":  {
+                                 "curatif":  "Corrective",
+                                 "preventif":  "Preventive",
+                                 "reglementaire":  "Regulatory / Reserve Clearance",
+                                 "travauxNeufs":  "New Works"
+                             }
+               },
+    "admin":  {
+                  "title":  "Administration \u0026 Settings",
+                  "subtitle":  "Manage user accounts, RBAC permission matrix and form dropdown lists.",
+                  "tabs":  {
+                               "users":  "User Management",
+                               "permissions":  "Permissions Management",
+                               "settings":  "Settings"
+                           },
+                  "users":  {
+                                "title":  "User Accounts",
+                                "newButton":  "New User",
+                                "createTitle":  "New User",
+                                "editTitle":  "Edit User",
+                                "password":  "Password (min. 6 characters)",
+                                "passwordOptional":  "New password (leave blank to keep current)",
+                                "columns":  {
+                                                "name":  "Display Name",
+                                                "email":  "Email Address",
+                                                "role":  "RBAC Role",
+                                                "corpsEtat":  "Trade / Corps d\u0027état",
+                                                "status":  "Status"
+                                            }
+                            },
+                  "permissions":  {
+                                      "title":  "Role-Based Permission Matrix (RBAC)",
+                                      "subtitle":  "Configure read, write and delete permissions per role.",
+                                      "saved":  "Permissions saved"
+                                  },
+                  "settings":  {
+                                   "newButton":  "Add Value",
+                                   "createTitle":  "New List Value",
+                                   "editTitle":  "Edit Value",
+                                   "categories":  {
+                                                      "localisation":  "Building / Location",
+                                                      "corpsEtat":  "Trade / Corps d\u0027état",
+                                                      "criticite":  "Criticality",
+                                                      "typeCompteur":  "Meter Type",
+                                                      "urgencePriorite":  "Urgency / Priority"
+                                                  },
+                                   "columns":  {
+                                                   "ordre":  "Order",
+                                                   "code":  "Technical Code",
+                                                   "libelle":  "Display Label"
+                                               }
+                               }
+              }
 }

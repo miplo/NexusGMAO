@@ -7,15 +7,12 @@ import { Button } from "@shared/components/Button";
 import { Input } from "@shared/components/Input";
 
 export function LauncherScreen() {
-  const { connectLocal, connectPostgres, connectMicrosoftLists, error, clearError, loading } =
-    useSessionStore((s) => ({
-      connectLocal: s.connectLocal,
-      connectPostgres: s.connectPostgres,
-      connectMicrosoftLists: s.connectMicrosoftLists,
-      error: s.error,
-      clearError: s.clearError,
-      loading: s.loading,
-    }));
+  const connectLocal = useSessionStore((s) => s.connectLocal);
+  const connectPostgres = useSessionStore((s) => s.connectPostgres);
+  const connectMicrosoftLists = useSessionStore((s) => s.connectMicrosoftLists);
+  const error = useSessionStore((s) => s.error);
+  const clearError = useSessionStore((s) => s.clearError);
+  const loading = useSessionStore((s) => s.loading);
   const [mode, setMode] = useState<"local" | "postgres" | "microsoft">("local");
   const [pgHost, setPgHost] = useState("localhost");
   const [pgPort, setPgPort] = useState("5432");

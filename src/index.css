@@ -86,3 +86,11 @@ body,
   --color-status-danger: var(--danger);
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
+/* nexusgmao-form-contrast */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark select,
+.dark textarea {
+  background-color: #1e293b !important;
+  border-color: #64748b !important;
+  color: #f8fafc !important;
+}

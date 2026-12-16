@@ -1,42 +1,260 @@
 {
-  "app": {
-    "name": "NexusGMAO",
-    "tagline": "Gestion de Maintenance Assistee — Architecture Nexus",
-    "milestoneBadge": "v0.1.0 — Open Source (AGPL-3.0)"
-  },
-  "common": {
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "create": "Creer",
-    "delete": "Supprimer",
-    "edit": "Modifier",
-    "close": "Fermer",
-    "yes": "Oui",
-    "no": "Non",
-    "name": "Nom",
-    "description": "Description",
-    "color": "Couleur",
-    "actions": "Actions",
-    "empty": "Aucun element pour le moment.",
-    "required": "Requis",
-    "optional": "Optionnel",
-    "loading": "Chargement..."
-  },
-  "theme": {
-    "label": "Theme",
-    "light": "Clair",
-    "dark": "Sombre",
-    "system": "Systeme"
-  },
-  "locale": {
-    "label": "Langue",
-    "fr": "Francais",
-    "en": "English"
-  },
-  "roles": {
-    "admin": "Administrateur",
-    "responsableMaintenance": "Responsable Maintenance",
-    "technicien": "Technicien",
-    "demandeur": "Demandeur"
-  }
+    "app":  {
+                "name":  "NexusGMAO",
+                "tagline":  "Gestion de Maintenance Assistee — Architecture Nexus",
+                "milestoneBadge":  "v0.1.0 — Open Source (AGPL-3.0)"
+            },
+    "common":  {
+                   "name":  "Nom",
+                   "description":  "Description",
+                   "color":  "Couleur",
+                   "required":  "Requis",
+                   "optional":  "Optionnel",
+                   "close":  "Fermer",
+                   "cancel":  "Annuler",
+                   "save":  "Enregistrer",
+                   "create":  "Créer",
+                   "confirm":  "Confirmer",
+                   "search":  "Rechercher...",
+                   "filter":  "Filtrer",
+                   "loading":  "Chargement...",
+                   "empty":  "Aucune donnée disponible",
+                   "yes":  "Oui",
+                   "no":  "Non",
+                   "pagination":  "{{start}} à {{end}} sur {{total}} éléments",
+                   "confirmDeleteTitle":  "Confirmer la suppression",
+                   "deleteConfirmMessage":  "Voulez-vous vraiment supprimer « {{item}} » ? Cette action est irréversible.",
+                   "delete":  "Supprimer",
+                   "edit":  "Modifier",
+                   "actions":  "Actions",
+                   "searchPlaceholder":  "Rechercher dans le tableau...",
+                   "all":  "Tous",
+                   "resetFilters":  "Réinitialiser",
+                   "noResults":  "Aucun résultat correspondant aux filtres.",
+                   "rowsPerPage":  "Lignes par page :",
+                   "previous":  "Précédent",
+                   "next":  "Suivant",
+                   "requiredHint":  "Les champs marqués d\u0027un * sont obligatoires.",
+                   "none":  "Aucun",
+                   "active":  "Actif",
+                   "inactive":  "Inactif"
+               },
+    "theme":  {
+                  "label":  "Theme",
+                  "light":  "Clair",
+                  "dark":  "Sombre",
+                  "system":  "Systeme"
+              },
+    "locale":  {
+                   "label":  "Langue",
+                   "fr":  "Francais",
+                   "en":  "English"
+               },
+    "roles":  {
+                  "admin":  "Administrateur",
+                  "responsableMaintenance":  "Responsable Maintenance",
+                  "technicien":  "Technicien",
+                  "demandeur":  "Demandeur"
+              },
+    "auth":  {
+                 "login":  {
+                               "title":  "Connexion",
+                               "subtitle":  "Veuillez vous connecter à votre compte",
+                               "email":  "Adresse email",
+                               "emailPlaceholder":  "votre@email.com",
+                               "password":  "Mot de passe",
+                               "passwordPlaceholder":  "Votre mot de passe",
+                               "submit":  "Se connecter",
+                               "submitting":  "Connexion en cours...",
+                               "setupFirstAdmin":  "Configurer le premier administrateur",
+                               "createInitialAdmin":  "Créer le compte administrateur initial"
+                           },
+                 "wizard":  {
+                                "title":  "Configuration du premier administrateur",
+                                "subtitle":  "Créez votre compte administrateur principal",
+                                "displayName":  "Nom complet",
+                                "displayNamePlaceholder":  "Votre nom complet",
+                                "email":  "Adresse email",
+                                "emailPlaceholder":  "votre@email.com",
+                                "password":  "Mot de passe",
+                                "passwordPlaceholder":  "Votre mot de passe",
+                                "confirmPassword":  "Confirmer le mot de passe",
+                                "confirmPasswordPlaceholder":  "Confirmez votre mot de passe",
+                                "submit":  "Créer le compte",
+                                "submitting":  "Création du compte en cours..."
+                            },
+                 "backToLauncher":  "Retour à l\u0027écran d\u0027accueil"
+             },
+    "workspace":  {
+                      "welcome":  "Bienvenue, {{name}}",
+                      "logout":  "Se déconnecter",
+                      "nav":  {
+                                  "equipements":  "Équipements",
+                                  "demandes":  "Demandes d\u0027intervention",
+                                  "ordres":  "Ordres de travaux",
+                                  "admin":  "Administration"
+                              }
+                  },
+    "equipements":  {
+                        "title":  "Référentiel des équipements",
+                        "subtitle":  "Inventaire technique, criticité, repérage amiante (DTA) et codes QR",
+                        "newButton":  "Nouvel équipement",
+                        "importButton":  "Importer (NexusPatrimoine)",
+                        "searchPlaceholder":  "Rechercher par nom, localisation ou code QR...",
+                        "empty":  "Aucun équipement enregistré dans le référentiel.",
+                        "columns":  {
+                                        "nom":  "Équipement",
+                                        "localisation":  "Localisation",
+                                        "corpsEtat":  "Corps d\u0027état",
+                                        "criticite":  "Criticité",
+                                        "amiante":  "Amiante (DTA)",
+                                        "qr":  "Code QR",
+                                        "actions":  "Actions"
+                                    },
+                        "criticite":  {
+                                          "Vitale":  "Vitale",
+                                          "Importante":  "Importante",
+                                          "Secondaire":  "Secondaire"
+                                      },
+                        "amiante":  {
+                                        "present":  "Présence amiante",
+                                        "absent":  "RAS"
+                                    },
+                        "form":  {
+                                     "createTitle":  "Ajouter un équipement",
+                                     "nom":  "Nom de l\u0027équipement",
+                                     "localisation":  "Bâtiment / Localisation",
+                                     "corpsEtat":  "Corps d\u0027état",
+                                     "criticite":  "Criticité",
+                                     "presenceAmiante":  "Présence d\u0027amiante avérée (DTA)",
+                                     "compteurType":  "Type de compteur (ex. Heures, Cycles, km)",
+                                     "compteurValeur":  "Index initial du compteur",
+                                     "title":  "Nouvel équipement",
+                                     "editTitle":  "Modifier l\u0027équipement",
+                                     "assetUuid":  "Identifiant unique (UUID)",
+                                     "codeQr":  "Code QR"
+                                 }
+                    },
+    "demandes":  {
+                     "title":  "Demandes d\u0027intervention (DI)",
+                     "subtitle":  "Signalement des anomalies et qualification technique avant ordre de travaux",
+                     "newButton":  "Nouvelle demande",
+                     "columns":  {
+                                     "numero":  "N° DI",
+                                     "equipement":  "Équipement",
+                                     "localisation":  "Localisation",
+                                     "anomalie":  "Anomalie signalée",
+                                     "urgence":  "Urgence",
+                                     "statut":  "Statut",
+                                     "actions":  "Actions",
+                                     "workflow":  "Qualification"
+                                 },
+                     "actions":  {
+                                     "qualify":  "Qualifier",
+                                     "reject":  "Rejeter"
+                                 },
+                     "form":  {
+                                  "qualifyTitle":  "Qualifier et transformer en ordre de travaux",
+                                  "title":  "Nouvelle demande d\u0027intervention",
+                                  "editTitle":  "Modifier la demande d\u0027intervention",
+                                  "equipement":  "Équipement concerné",
+                                  "selectEquipement":  "Sélectionner un équipement...",
+                                  "equipementPlaceholder":  "Identifiant de l\u0027équipement",
+                                  "localisation":  "Bâtiment / Localisation",
+                                  "localisationPlaceholder":  "Bâtiment, étage ou local",
+                                  "anomalie":  "Description de l\u0027anomalie",
+                                  "anomaliePlaceholder":  "Décrivez précisément le dysfonctionnement constaté",
+                                  "urgence":  "Degré d\u0027urgence",
+                                  "rejectTitle":  "Rejeter la demande d\u0027intervention",
+                                  "rejectMotif":  "Motif du rejet",
+                                  "rejectMotifPlaceholder":  "Précisez la raison du refus"
+                              },
+                     "empty":  "Aucune demande d\u0027intervention enregistrée"
+                 },
+    "ordres":  {
+                   "title":  "Ordres de travaux (OT)",
+                   "subtitle":  "Planification, affectation techniciens, contrôle DTA Amiante et clôture",
+                   "newButton":  "Nouvel ordre de travaux",
+                   "columns":  {
+                                   "numero":  "N° OT",
+                                   "equipement":  "Équipement",
+                                   "type":  "Type",
+                                   "priorite":  "Priorité",
+                                   "technicien":  "Intervenant",
+                                   "datePlanifiee":  "Date planifiée",
+                                   "statut":  "Statut",
+                                   "actions":  "Actions"
+                               },
+                   "form":  {
+                                "closeTitle":  "Clôturer l\u0027ordre de travaux",
+                                "title":  "Nouvel ordre de travaux",
+                                "editTitle":  "Modifier l\u0027ordre de travaux",
+                                "di":  "Demande d\u0027intervention liée",
+                                "noDi":  "Aucune (création directe)",
+                                "diPlaceholder":  "Identifiant de la DI (optionnel)",
+                                "equipement":  "Équipement concerné",
+                                "selectEquipement":  "Sélectionner un équipement...",
+                                "equipementPlaceholder":  "Identifiant de l\u0027équipement",
+                                "typeOt":  "Type d\u0027ordre de travaux",
+                                "priorite":  "Priorité",
+                                "prestataireExterne":  "Prestataire externe",
+                                "prestatairePlaceholder":  "Entreprise sous-traitante (optionnel)",
+                                "datePlanifiee":  "Date planifiée",
+                                "dureeEstimee":  "Durée estimée (heures)",
+                                "tauxHoraire":  "Taux horaire (€/h)"
+                            },
+                   "empty":  "Aucun ordre de travaux planifié",
+                   "types":  {
+                                 "curatif":  "Curatif",
+                                 "preventif":  "Préventif",
+                                 "reglementaire":  "Réglementaire / Levée de réserve",
+                                 "travauxNeufs":  "Travaux neufs"
+                             }
+               },
+    "admin":  {
+                  "title":  "Administration \u0026 Paramétrage",
+                  "subtitle":  "Gestion des comptes utilisateurs, de la matrice des droits RBAC et des listes déroulantes.",
+                  "tabs":  {
+                               "users":  "Gestion des utilisateurs",
+                               "permissions":  "Gestion des droits",
+                               "settings":  "Paramétrage"
+                           },
+                  "users":  {
+                                "title":  "Comptes utilisateurs",
+                                "newButton":  "Nouvel utilisateur",
+                                "createTitle":  "Nouvel utilisateur",
+                                "editTitle":  "Modifier l\u0027utilisateur",
+                                "password":  "Mot de passe (min. 6 caractères)",
+                                "passwordOptional":  "Nouveau mot de passe (laisser vide pour conserver)",
+                                "columns":  {
+                                                "name":  "Nom affiché",
+                                                "email":  "Adresse e-mail",
+                                                "role":  "Rôle RBAC",
+                                                "corpsEtat":  "Corps d\u0027état",
+                                                "status":  "Statut"
+                                            }
+                            },
+                  "permissions":  {
+                                      "title":  "Matrice des droits par profil (RBAC)",
+                                      "subtitle":  "Définissez les autorisations de lecture, écriture et suppression par rôle.",
+                                      "saved":  "Droits enregistrés"
+                                  },
+                  "settings":  {
+                                   "newButton":  "Ajouter une valeur",
+                                   "createTitle":  "Nouvelle valeur de liste",
+                                   "editTitle":  "Modifier la valeur",
+                                   "categories":  {
+                                                      "localisation":  "Bâtiment / Localisation",
+                                                      "corpsEtat":  "Corps d\u0027état",
+                                                      "criticite":  "Criticité",
+                                                      "typeCompteur":  "Type de compteur",
+                                                      "urgencePriorite":  "Urgence / Priorité"
+                                                  },
+                                   "columns":  {
+                                                   "ordre":  "Ordre",
+                                                   "code":  "Code technique",
+                                                   "libelle":  "Libellé affiché"
+                                               }
+                               }
+              }
 }

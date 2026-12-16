@@ -1,0 +1,41 @@
+# Dépendances & Builds lourds (économie maximale de tokens)
+node_modules/
+src-tauri/target/
+**/target/
+src-tauri/gen/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+.eslintcache
+
+# Fichiers verrouillés volumineux
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+Cargo.lock
+
+# Git, IDE & Bases locales chiffrées
+.git/
+.vscode/
+.idea/
+*.nxdb
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+*.bak
+.env
+.env.*
+
+# Binaires, icônes & polices
+src-tauri/icons/
+*.png
+*.jpg
+*.jpeg
+*.ico
+*.icns
+*.woff
+*.woff2
+*.exe
+*.msi

@@ -1,0 +1,42 @@
+{
+  "app": {
+    "name": "NexusGMAO",
+    "tagline": "Computerized Maintenance Management — Nexus Architecture",
+    "milestoneBadge": "v0.1.0 — Open Source (AGPL-3.0)"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "create": "Create",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "name": "Name",
+    "description": "Description",
+    "color": "Color",
+    "actions": "Actions",
+    "empty": "No items yet.",
+    "required": "Required",
+    "optional": "Optional",
+    "loading": "Loading..."
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "locale": {
+    "label": "Language",
+    "fr": "Francais",
+    "en": "English"
+  },
+  "roles": {
+    "admin": "Administrator",
+    "responsableMaintenance": "Maintenance Manager",
+    "technicien": "Technician",
+    "demandeur": "Requester"
+  }
+}

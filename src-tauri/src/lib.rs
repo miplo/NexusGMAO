@@ -1,0 +1,199 @@
+pub mod commands;
+pub mod domain;
+pub mod repositories;
+pub mod security;
+pub mod services;
+
+use domain::error::{AppError, AppResult};
+use domain::rbac::Role as GmaoRole;
+use domain::user::UserProfile;
+use repositories::store::GmaoDataStore;
+use services::launcher_service::{self, SessionStatus};
+use std::sync::{Arc, Mutex};
+
+struct SessionContext {
+    store: Option<Arc<dyn GmaoDataStore>>,
+    current_user: Option<UserProfile>,
+}
+
+pub struct AppState {
+    session: Mutex<SessionContext>,
+}
+
+impl AppState {
+    pub fn new() -> Self {
+        Self {
+            session: Mutex::new(SessionContext {
+                store: None,
+                current_user: None,
+            }),
+        }
+    }
+
+    pub fn set_store(&self, store: Arc<dyn GmaoDataStore>) -> AppResult<()> {
+        let mut guard = self
+            .session
+            .lock()
+            .map_err(|_| AppError::Internal("Verrou de session indisponible.".into()))?;
+        guard.store = Some(store);
+        guard.current_user = None;
+        Ok(())
+    }
+
+    pub fn set_current_user(&self, user: Option<UserProfile>) -> AppResult<()> {
+        let mut guard = self
+            .session
+            .lock()
+            .map_err(|_| AppError::Internal("Verrou de session indisponible.".into()))?;
+        guard.current_user = user;
+        Ok(())
+    }
+
+    pub fn disconnect(&self) -> AppResult<()> {
+        let mut guard = self
+            .session
+            .lock()
+            .map_err(|_| AppError::Internal("Verrou de session indisponible.".into()))?;
+        guard.store = None;
+        guard.current_user = None;
+        Ok(())
+    }
+
+    pub fn require_store(&self) -> AppResult<Arc<dyn GmaoDataStore>> {
+        let guard = self
+            .session
+            .lock()
+            .map_err(|_| AppError::Internal("Verrou de session indisponible.".into()))?;
+        guard.store.clone().ok_or_else(|| {
+            AppError::Unauthorized(
+                "Aucun espace de stockage n'est connecte.".into(),
+            )
+        })
+    }
+
+    pub fn require_user(&self) -> AppResult<UserProfile> {
+        let guard = self
+            .session
+            .lock()
+            .map_err(|_| AppError::Internal("Verrou de session indisponible.".into()))?;
+        guard
+            .current_user
+            .clone()
+            .ok_or_else(|| AppError::Unauthorized("Authentification requise.".into()))
+    }
+
+    pub fn require_role(&self, required: GmaoRole) -> AppResult<UserProfile> {
+        let user = self.require_user()?;
+        match required {
+            GmaoRole::Admin => {
+                if user.role != GmaoRole::Admin {
+                    return Err(AppError::Forbidden("Action reservee aux administrateurs.".into()));
+                }
+            }
+            GmaoRole::ResponsableMaintenance => {
+                if user.role != GmaoRole::Admin && user.role != GmaoRole::ResponsableMaintenance {
+                    return Err(AppError::Forbidden(
+                        "Action reservee aux Responsables Maintenance et Administrateurs.".into(),
+                    ));
+                }
+            }
+            GmaoRole::Technicien => {
+                if user.role != GmaoRole::Admin
+                    && user.role != GmaoRole::ResponsableMaintenance
+                    && user.role != GmaoRole::Technicien
+                {
+                    return Err(AppError::Forbidden(
+                        "Action reservee aux Techniciens, Responsables Maintenance et Administrateurs."
+                            .into(),
+                    ));
+                }
+            }
+            GmaoRole::Demandeur => {}
+        }
+        Ok(user)
+    }
+
+    pub fn build_session_status(&self) -> AppResult<SessionStatus> {
+        let default_path = launcher_service::default_local_vault_path()?;
+        let local_vault_exists = default_path.exists();
+        let default_vault_path = default_path.display().to_string();
+
+        let (store, current_user) = {
+            let guard = self
+                .session
+                .lock()
+                .map_err(|_| AppError::Internal("Verrou de session indisponible.".into()))?;
+            (guard.store.clone(), guard.current_user.clone())
+        };
+
+        if let Some(store) = store {
+            let needs_initial_setup = store.count_users()? == 0;
+            Ok(SessionStatus {
+                connected: true,
+                mode: Some(store.mode()),
+                storage_label: Some(store.storage_label()),
+                needs_initial_setup,
+                current_user,
+                default_vault_path,
+                local_vault_exists,
+            })
+        } else {
+            Ok(SessionStatus {
+                connected: false,
+                mode: None,
+                storage_label: None,
+                needs_initial_setup: false,
+                current_user: None,
+                default_vault_path,
+                local_vault_exists,
+            })
+        }
+    }
+}
+
+impl Default for AppState {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_notification::init())
+        .manage(AppState::new())
+        .invoke_handler(tauri::generate_handler![
+            commands::system::get_app_info,
+            commands::system::health_check,
+            commands::launcher::get_session_status,
+            commands::launcher::connect_local_mode,
+            commands::launcher::connect_postgres_mode,
+            commands::launcher::connect_microsoft_lists_mode,
+            commands::launcher::disconnect_workspace,
+            commands::auth::setup_first_admin,
+            commands::auth::login,
+            commands::auth::logout,
+            commands::admin::list_users,
+            commands::admin::create_user,
+            commands::admin::update_user,
+            commands::admin::delete_user,
+            commands::gmao::list_equipements,
+            commands::gmao::create_equipement,
+            commands::gmao::update_equipement,
+            commands::gmao::delete_equipement,
+            commands::gmao::import_equipements_nexus_patrimoine,
+            commands::gmao::list_demandes_intervention,
+            commands::gmao::create_demande_intervention,
+            commands::gmao::qualify_demande_intervention,
+            commands::gmao::reject_demande_intervention,
+            commands::gmao::list_ordres_travaux,
+            commands::gmao::create_ordre_travaux,
+            commands::gmao::update_ordre_travaux,
+            commands::gmao::assign_technicien,
+            commands::gmao::execute_ordre_travaux,
+            commands::gmao::close_ordre_travaux,
+        ])
+        .run(tauri::generate_context!())
+        .expect("Erreur critique lors du demarrage de NexusGMAO");
+}

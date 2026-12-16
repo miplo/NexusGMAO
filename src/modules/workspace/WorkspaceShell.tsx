@@ -12,11 +12,9 @@ type ViewId = "equipements" | "demandes" | "ordres" | "admin";
 
 export function WorkspaceShell() {
   const { t } = useTranslation();
-  const { status, logout, clearError } = useSessionStore((s) => ({
-    status: s.status,
-    logout: s.logout,
-    clearError: s.clearError,
-  }));
+  const status = useSessionStore((s) => s.status);
+  const logout = useSessionStore((s) => s.logout);
+  const clearError = useSessionStore((s) => s.clearError);
   const [view, setView] = useState<ViewId>("equipements");
   const user = status?.current_user;
   const role = user?.role || "DEMANDEUR";

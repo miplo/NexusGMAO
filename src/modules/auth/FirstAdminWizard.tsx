@@ -9,12 +9,10 @@ import { Input } from "@shared/components/Input";
 
 export function FirstAdminWizard() {
   const { t } = useTranslation();
-  const { setupFirstAdmin, error, clearError, loading } = useSessionStore((s) => ({
-    setupFirstAdmin: s.setupFirstAdmin,
-    error: s.error,
-    clearError: s.clearError,
-    loading: s.loading,
-  }));
+  const setupFirstAdmin = useSessionStore((s) => s.setupFirstAdmin);
+  const error = useSessionStore((s) => s.error);
+  const clearError = useSessionStore((s) => s.clearError);
+  const loading = useSessionStore((s) => s.loading);
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
